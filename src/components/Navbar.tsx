@@ -1,71 +1,98 @@
 "use client";
 
-import Link from "next/link";
+import { useState, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
-import { motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useState } from "react";
+import { useRouter, usePathname } from "next/navigation";
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const { scrollY } = useScroll();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    setScrolled(latest > 50);
-  });
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
-  const links = [
-    { name: "HOME", href: "/", active: true },
-    { name: "ABOUT", href: "/#about" },
-    { name: "PROGRAM", href: "/#roadmap" },
-    { name: "CLEAN AIR", href: "/#clean-air" },
-    { name: "JOBS & SKILLS", href: "/#jobs" },
-    { name: "RESEARCH", href: "/#innovation" },
-    { name: "CONTACT", href: "/contact" },
+  const handleNavClick = (id: string) => {
+    if (id === 'contact') {
+      router.push('/contact');
+      return;
+    }
+
+    if (id === 'newsroom') {
+      if (pathname !== '/') {
+        router.push('/#footer');
+        return;
+      }
+      const element = document.getElementById('footer');
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (pathname !== '/') {
+      router.push(`/#${id}`);
+      return;
+    }
+
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const navItems = [
+    { name: 'Home', id: 'home' },
+    { name: 'About', id: 'about' },
+    { name: 'Program', id: 'strategy' }, // Changed from 'program' to 'strategy' (HCASDP)
+    { name: 'Core Modules', id: 'program' }, // Renamed from 'Program' to 'Core Modules'
+    { name: 'Clean Air', id: 'clean-air' },
+    { name: 'Jobs & Skills', id: 'jobs' },
+    { name: 'Research', id: 'research' },
+    { name: 'Contact', id: 'contact' }
   ];
 
   return (
-    <motion.div 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'py-4' : 'py-6'}`}
-    >
-      <nav className={`container mx-auto max-w-[1300px] transition-all duration-500 ${scrolled ? 'glass-panel rounded-full px-6 shadow-lg border-white/20' : 'bg-transparent px-4'}`}>
-        <div className={`flex items-center justify-between transition-all duration-500 ${scrolled ? 'h-16' : 'h-20'}`}>
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-3 group">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 font-black text-white text-xl shadow-[0_0_20px_rgba(22,163,74,0.4)] group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                 A
-              </div>
-              <span className="text-2xl font-black tracking-tighter text-slate-800">ARJUN</span>
-            </Link>
-            <div className="h-10 w-px bg-slate-200 mx-2 hidden md:block" />
-            <div className="hidden md:block bg-primary-50/50 border border-primary-100/50 rounded-lg px-3 py-1.5 backdrop-blur-sm">
-               <div className="text-[7px] font-black leading-tight text-primary-900 uppercase">
-                  AI FOR RESILIENT JOBS, URBAN AIR<br />QUALITY & NEXT-GEN SKILLS COUNCIL
-               </div>
-            </div>
-          </div>
+    <nav className={`fixed top-0 left-0 w-full z-[100] transition-all duration-500 ${isScrolled ? 'py-4 bg-white/80 backdrop-blur-xl border-b border-slate-100 shadow-sm' : 'py-10 bg-transparent'}`}>
+      <div className="container-wide flex items-center justify-between">
+         
+         {/* Logo */}
+         <div className="flex items-center gap-2 cursor-pointer group" onClick={() => handleNavClick('home')}>
+            <div className="h-10 w-10 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-black shadow-lg group-hover:scale-110 transition-transform">A</div>
+            <span className="text-xl font-black tracking-tighter text-slate-900 uppercase">ARJUN</span>
+         </div>
 
-          {/* Desktop Nav */}
-          <div className="hidden items-center gap-6 lg:flex">
-            {links.map((link) => (
-              <Link 
-                key={link.name}
-                href={link.href} 
-                className="relative group text-[11px] font-black tracking-widest text-slate-500 hover:text-slate-900 transition-colors py-2"
-              >
-                {link.name}
-                <span className={`absolute bottom-0 left-0 h-0.5 bg-primary-500 transition-all duration-300 ${link.active ? 'w-full' : 'w-0 group-hover:w-full'}`}></span>
-              </Link>
-            ))}
-          </div>
+         {/* Nav Links */}
+         <div className="hidden lg:flex items-center gap-8">
+            {navItems.map((item) => {
+              const isActive = item.id === 'contact' && pathname === '/contact';
+              return (
+                <button 
+                  key={item.id} 
+                  onClick={() => handleNavClick(item.id)}
+                  className={`text-[10px] font-black uppercase tracking-widest transition-colors relative group ${isActive ? 'text-emerald-600' : 'text-slate-500'} hover:text-emerald-600`}
+                >
+                   {item.name}
+                   <span className={`absolute -bottom-1 left-0 h-[2px] bg-emerald-600 transition-all ${isActive ? 'w-full' : 'w-0 group-hover:w-full'}`} />
+                </button>
+              );
+            })}
+         </div>
 
-          <Link href="/#footer" className="flex items-center gap-2 rounded-full border-2 border-primary-500 px-6 py-2.5 text-[10px] font-black tracking-widest uppercase text-primary-600 transition-all hover:bg-primary-500 hover:text-white hover:shadow-[0_0_20px_rgba(34,197,94,0.3)] active:scale-95">
-            GET INVOLVED <ArrowRight size={14} />
-          </Link>
-        </div>
-      </nav>
-    </motion.div>
+         {/* CTA */}
+         <button 
+            onClick={() => handleNavClick('newsroom')}
+            className="bg-slate-900 text-white px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-3 hover:scale-105 transition-all shadow-xl"
+         >
+            Get Involved <ArrowRight size={14} />
+         </button>
+
+      </div>
+    </nav>
   );
 }

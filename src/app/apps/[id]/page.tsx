@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowLeft, Globe, Shield, Zap, Activity, Cpu, Cloud, GraduationCap, TrendingUp } from "lucide-react";
+import { ArrowLeft, Globe, Shield, Zap, Activity, Cpu, Cloud, GraduationCap } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import PlatformTrafficCard from "@/components/PlatformTrafficCard";
 
-const PARTNER_DATA: Record<string, { name: string; icon: any; color: string }> = {
+const PARTNER_DATA: Record<string, { name: string; icon: React.ReactNode; color: string }> = {
   "1": { name: "Government of Haryana", icon: <Shield />, color: "text-emerald-600" },
   "2": { name: "Government of India", icon: <Shield />, color: "text-orange-600" },
   "3": { name: "World Bank Group", icon: <Globe />, color: "text-blue-600" },
@@ -23,7 +23,7 @@ export default function PartnerAppPage() {
   const partner = PARTNER_DATA[id] || { name: "Global Partner", icon: <Globe />, color: "text-primary-600" };
 
   return (
-    <main className="min-h-screen bg-slate-50 pt-32 pb-24 px-6">
+    <main className="min-h-screen bg-white pt-32 pb-24 px-6">
       <div className="max-w-4xl mx-auto">
         <Link href="/" className="inline-flex items-center gap-2 text-slate-500 hover:text-primary-600 transition-colors mb-12 group">
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
@@ -35,7 +35,7 @@ export default function PartnerAppPage() {
           animate={{ opacity: 1, y: 0 }}
           className="bg-white rounded-[2.5rem] p-12 shadow-xl border border-slate-100"
         >
-          <div className={`h-16 w-16 rounded-2xl bg-slate-50 flex items-center justify-center ${partner.color} mb-8 border border-slate-100 shadow-sm`}>
+          <div className={`h-16 w-16 rounded-2xl bg-white flex items-center justify-center ${partner.color} mb-8 border border-slate-100 shadow-sm`}>
             {partner.icon}
           </div>
 
@@ -53,7 +53,7 @@ export default function PartnerAppPage() {
               { icon: <Zap />, title: "Rapid Deploy", desc: "One-click deployment for scaling AI solutions." },
               { icon: <GraduationCap />, title: "Resource Lab", desc: "Exclusive research and training documentation." }
             ].map((feature, i) => (
-              <div key={i} className="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:border-primary-200 transition-colors group cursor-default">
+              <div key={i} className="p-6 rounded-3xl bg-white border border-slate-100 hover:border-primary-200 transition-colors group cursor-default">
                 <div className="text-slate-400 mb-4 group-hover:text-primary-500 transition-colors">
                   {feature.icon}
                 </div>

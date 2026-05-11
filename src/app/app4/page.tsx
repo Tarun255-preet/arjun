@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export default function App4Page() {
   return (
-    <main className="min-h-screen bg-slate-50 pt-32 pb-24 px-6">
+    <main className="min-h-screen bg-white pt-32 pb-24 px-6">
       <div className="max-w-4xl mx-auto">
         <Link href="/" className="inline-flex items-center gap-2 text-slate-500 hover:text-primary-600 transition-colors mb-12 group">
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
@@ -34,7 +34,7 @@ export default function App4Page() {
               { icon: <Zap />, title: "Rapid Response", desc: "Direct channel for emergency climate interventions." },
               { icon: <Globe />, title: "Global Network", desc: "Connect with other international organizations." }
             ].map((feature, i) => (
-              <div key={i} className="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:border-primary-200 transition-colors group cursor-default">
+              <div key={i} className="p-6 rounded-3xl bg-white border border-slate-100 hover:border-primary-200 transition-colors group cursor-default">
                 <div className="text-primary-500 mb-4 group-hover:scale-110 transition-transform">
                   {feature.icon}
                 </div>

@@ -8,7 +8,7 @@ export default function ContactSection() {
   const [preferredContact, setPreferredContact] = useState("email");
 
   return (
-    <section id="contact" className="bg-slate-50 py-32 relative overflow-hidden">
+    <section id="contact" className="bg-white py-32 relative overflow-hidden">
       {/* Background Gradients */}
       <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-b from-transparent to-slate-100/50 -z-10" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-emerald-100/30 rounded-[100%] blur-[120px] -z-10" />
@@ -32,7 +32,7 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-5xl lg:text-7xl font-black text-slate-800 tracking-tighter mb-6"
+            className="text-4xl lg:text-6xl font-black text-slate-800 tracking-tighter mb-6 uppercase"
           >
             Connect <span className="text-emerald-600">with Us</span>
           </motion.h2>
@@ -121,28 +121,28 @@ export default function ContactSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="premium-card rounded-[2.5rem] p-8 md:p-12 shadow-2xl"
+              className="premium-card rounded-[2rem] p-8 lg:p-10 shadow-2xl"
             >
-              <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                 
                 {/* Row 1: Name & Email */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Your Name</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Your Name</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                        <User size={18} />
+                        <User size={16} />
                       </div>
                       <input 
                         type="text" 
                         placeholder="Jane Doe"
-                        className="w-full bg-white border border-slate-200 text-slate-800 text-sm font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-12 p-3.5 transition-all outline-none"
+                        className="w-full bg-white border border-slate-200 text-slate-800 text-xs font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-10 p-2.5 transition-all outline-none"
                       />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Work Email</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Work Email</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 font-bold">
                         @
@@ -150,48 +150,48 @@ export default function ContactSection() {
                       <input 
                         type="email" 
                         placeholder="jane@organization.com"
-                        className="w-full bg-white border border-slate-200 text-slate-800 text-sm font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-12 p-3.5 transition-all outline-none"
+                        className="w-full bg-white border border-slate-200 text-slate-800 text-xs font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-10 p-2.5 transition-all outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Row 2: Phone & Org */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Phone Number</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Phone Number</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                        <Phone size={18} />
+                        <Phone size={16} />
                       </div>
                       <input 
                         type="tel" 
                         placeholder="+91 98765 43210"
-                        className="w-full bg-white border border-slate-200 text-slate-800 text-sm font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-12 p-3.5 transition-all outline-none"
+                        className="w-full bg-white border border-slate-200 text-slate-800 text-xs font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-10 p-2.5 transition-all outline-none"
                       />
                     </div>
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Organization</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Organization</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                        <Building size={18} />
+                        <Building size={16} />
                       </div>
                       <input 
                         type="text" 
                         placeholder="Company or Government Dept"
-                        className="w-full bg-white border border-slate-200 text-slate-800 text-sm font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-12 p-3.5 transition-all outline-none"
+                        className="w-full bg-white border border-slate-200 text-slate-800 text-xs font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block pl-10 p-2.5 transition-all outline-none"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Row 3: Type & Pref Contact */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Inquiry Type</label>
-                    <select className="w-full bg-white border border-slate-200 text-slate-800 text-sm font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block p-3.5 transition-all outline-none appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:16px_16px] bg-[right_16px_center] bg-no-repeat pr-10">
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Inquiry Type</label>
+                    <select className="w-full bg-white border border-slate-200 text-slate-800 text-xs font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block p-2.5 transition-all outline-none appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2394a3b8%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-[length:14px_14px] bg-[right_14px_center] bg-no-repeat pr-10">
                       <option>General Inquiry</option>
                       <option>Partnership Proposal</option>
                       <option>Press & Media</option>
@@ -200,7 +200,7 @@ export default function ContactSection() {
                   </div>
                   
                   <div className="space-y-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Preferred Contact</label>
+                    <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Preferred Contact</label>
                     <div className="flex rounded-xl border border-slate-200 overflow-hidden bg-white p-1">
                       {['Email', 'Phone', 'Video Call'].map((method) => {
                         const id = method.toLowerCase().replace(' ', '');
@@ -209,11 +209,11 @@ export default function ContactSection() {
                             key={id}
                             type="button"
                             onClick={() => setPreferredContact(id)}
-                            className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[9px] font-black uppercase tracking-widest rounded-lg transition-all ${preferredContact === id ? 'bg-slate-100 text-slate-800 shadow-sm' : 'text-slate-400 hover:bg-slate-50 hover:text-slate-600'}`}
+                            className={`flex-1 flex items-center justify-center gap-1 py-1.5 text-[8px] font-black uppercase tracking-widest rounded-lg transition-all ${preferredContact === id ? 'bg-slate-100 text-slate-800 shadow-sm' : 'text-slate-400 hover:bg-slate-50 hover:text-slate-600'}`}
                           >
-                            {method === 'Email' && <Mail size={12} />}
-                            {method === 'Phone' && <Phone size={12} />}
-                            {method === 'Video Call' && <Globe size={12} />}
+                            {method === 'Email' && <Mail size={10} />}
+                            {method === 'Phone' && <Phone size={10} />}
+                            {method === 'Video Call' && <Globe size={10} />}
                             <span className="hidden sm:inline">{method}</span>
                           </button>
                         );
@@ -224,30 +224,30 @@ export default function ContactSection() {
 
                 {/* Message */}
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ml-1">Your Message</label>
+                  <label className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Your Message</label>
                   <textarea 
-                    rows={4}
+                    rows={3}
                     placeholder="How can we help you today?"
-                    className="w-full bg-white border border-slate-200 text-slate-800 text-sm font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block p-4 transition-all outline-none resize-none"
+                    className="w-full bg-white border border-slate-200 text-slate-800 text-xs font-medium rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 block p-3 transition-all outline-none resize-none"
                   ></textarea>
                 </div>
 
                 {/* Footer Actions */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-4">
-                  <label className="flex items-center gap-3 cursor-pointer group">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <label className="flex items-center gap-2 cursor-pointer group">
                     <div className="relative flex items-center">
                       <input type="checkbox" className="peer sr-only" defaultChecked />
-                      <div className="h-5 w-5 rounded border-2 border-slate-300 bg-white peer-checked:bg-emerald-500 peer-checked:border-emerald-500 transition-colors"></div>
-                      <svg className="absolute w-5 h-5 text-white pointer-events-none opacity-0 peer-checked:opacity-100 p-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      <div className="h-4 w-4 rounded border-2 border-slate-300 bg-white peer-checked:bg-emerald-500 peer-checked:border-emerald-500 transition-colors"></div>
+                      <svg className="absolute w-4 h-4 text-white pointer-events-none opacity-0 peer-checked:opacity-100 p-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </div>
-                    <span className="text-xs font-bold text-slate-500 group-hover:text-slate-800 transition-colors">Subscribe to ARJUN Newsroom updates</span>
+                    <span className="text-[10px] font-bold text-slate-400 group-hover:text-slate-600 transition-colors">Subscribe to ARJUN Newsroom</span>
                   </label>
 
                   <button 
                     type="submit"
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#6a8474] hover:bg-emerald-700 text-white font-black text-[10px] uppercase tracking-widest px-8 py-4 rounded-xl transition-all shadow-[0_0_20px_rgba(106,132,116,0.3)] active:scale-95"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#6a8474] hover:bg-emerald-700 text-white font-black text-[9px] uppercase tracking-widest px-6 py-3 rounded-lg transition-all shadow-lg active:scale-95"
                   >
-                    Initialize Transmission <Send size={14} />
+                    Send Message <Send size={12} />
                   </button>
                 </div>
 

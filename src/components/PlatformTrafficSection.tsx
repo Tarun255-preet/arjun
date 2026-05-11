@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Activity, ArrowUpRight } from "lucide-react";
+import { Activity } from "lucide-react";
 
 export default function PlatformTrafficSection() {
   return (
-    <section id="traffic" className="bg-slate-50 py-16 relative overflow-hidden">
+    <section id="traffic" className="bg-white py-16 relative overflow-hidden">
       <div className="container relative z-10 flex justify-center mx-auto px-6 max-w-[1300px]">
         
         {/* Platform Traffic Card */}
